@@ -10,9 +10,15 @@ import { Todo } from '../todo';
 })
 export class Todolist {
   todoitems: any;
-  private todoService=inject(Todo);
+  constructor(private todoService:Todo){}
   ngOnInit() {
     this.todoitems =this.todoService.getTodos();
+  }
+
+  deleteTask(id:number){
+    console.log(id);
+    this.todoService.removeTodo(id);
+    this.todoitems = this.todoService.getTodos(); 
   }
 
 }

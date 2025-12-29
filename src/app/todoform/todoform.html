@@ -3,13 +3,14 @@
     <div class="col-6">
         <div class="foam-group">
             <label for="newTask">Add New</label>
-            <input type="text" id="newTask" class="form-control"  placeholder="Enter task name">
+            <input type="text" id="newTask" class="form-control" [(ngModel)]="task" placeholder="Enter task name">
         </div>
     </div>
     <div class="col-3 mt-4">
-        <button class="btn btn-success w-100">Add</button>
+        <button class="btn btn-success w-100" [disabled]="!task.length" (click)="addTask()">Add</button>
     </div>
     <div class="col-3 mt-4">
-        <button class="btn btn-danger w-100">Reset</button>
+        <button class="btn btn-danger w-100" [disabled]="!task.length" (click)="reset()">Reset</button>
     </div>
 </div>
+
